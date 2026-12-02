@@ -1,0 +1,67 @@
+name: catchup-prices
+
+# 开盘前低峰兜底：弥补 GitHub 免费档在高峰期丢弃定时任务的问题。
+#
+# 背景：主工作流 update-prices 的 4 个时点（北京 15:10/17:10/20:10/21:10，
+# 对应 UTC 07:10/09:10/12:10/13:10）都落在 GitHub 负载高峰，免费档经常把
+# 当天所有定时事件直接丢弃（例如 2026-12-01 一整天没有任何运行记录）。
+#
+# 本工作流放在 UTC 00:10 / 01:10（北京 08:10 / 09:10，A 股开盘前的低峰时段）：
+#   1. 此时腾讯行情接口返回的是「上一个交易日的收盘价」，脚本按行情自带的
+#      时间戳判定归属交易日，不会写错日期；
+#   2. 若前一天只落了盘中价、或整天没更新，这一次会用真实收盘价纠正/补齐；
+#   3. 脚本自带「日K自动补历史 + 同价空转 + 行情日期防倒退」，多跑不会
+#      重复写入，也不会污染历史。
+# 与主工作流共用 concurrency 组，避免两个工作流并发写冲突。
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '10 0,1 * * 1-5'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-prices
+  cancel-in-progress: false
+
+jobs:
+  catchup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 安装依赖
+        run: python -m pip install --quiet requests
+
+      - name: 抓取行情并重算得分
+        env:
+          TZ: Asia/Shanghai
+        run: python fetch_prices.py
+
+      - name: 同步数据到站点目录
+        run: |
+          mkdir -p dist/data
+          cp data/prices.json dist/data/prices.json
+          cp data/rank_history.json dist/data/rank_history.json
+
+      - name: 提交变更
+        env:
+          TZ: Asia/Shanghai
+        run: |
+          git config user.name "etf-price-bot"
+          git config user.email "etf-price-bot@users.noreply.github.com"
+          git add data/prices.json data/rank_history.json dist/data/prices.json dist/data/rank_history.json
+          if git diff --cached --quiet; then
+            echo "数据无变化，跳过提交"
+          else
+            git commit -m "chore: 开盘前兜底更新行情与得分 $(date +%F\ %H:%M)"
+            git push
+          fi
