@@ -80,7 +80,7 @@
                 <label style="font-size:13px; color:#94a3b8;">📅 日期</label>
                 <input type="date" id="recordDate" style="background:#0f172a; border:1px solid #475569; border-radius:8px; color:#e2e8f0; padding:6px 10px; font-size:13px; outline:none; flex:1;">
             </div>
-            <textarea id="batchInput" rows="5" placeholder="510300,4.751&#10;159915,3.586&#10;513100,2.266&#10;518880,8.892"></textarea>
+            <textarea id="batchInput" rows="5" placeholder="510300,4.751&#10;159949,1.037&#10;513100,2.266&#10;518880,8.892"></textarea>
             <div style="display:flex; gap:10px; margin-top:8px;">
                 <button class="btn-small" onclick="batchAddPrices()" style="flex:1;">✅ 批量添加</button>
                 <button class="btn-small" onclick="fillTodayExample()" style="flex:1;">📋 填入最新价</button>
@@ -118,7 +118,7 @@ document.getElementById('currentDate').textContent = new Date().toLocaleDateStri
 
 const etfData = [
     { name: '沪深300ETF', code: '510300' },
-    { name: '创业板ETF', code: '159915' },
+    { name: '创业板50ETF', code: '159949' },
     { name: '国泰纳指ETF', code: '513100' },
     { name: '华安黄金ETF', code: '518880' }
 ];

@@ -12,7 +12,7 @@ ETF_CODES = [
     '518880', '510880', '510300', '512400', '512000',
     '512010', '512690', '515030', '562500', '515880',
     '159819', '512480', '511010', '513030', '513100',
-    '513330', '588000', '159915'
+    '513330', '588000', '159949'
 ]
 
 def fetch_etf_prices():
@@ -304,7 +304,7 @@ def compute_and_save_rankings():
             'storagePrefix': 'etf_simple_trend_',
             'etfData': [
                 {'name': '沪深 300ETF', 'code': '510300'},
-                {'name': '创业板 ETF', 'code': '159915'},
+                {'name': '创业板50 ETF', 'code': '159949'},
                 {'name': '国泰纳指 ETF', 'code': '513100'},
                 {'name': '华安黄金 ETF', 'code': '518880'}
             ],
@@ -316,7 +316,7 @@ def compute_and_save_rankings():
                 {'name': '黄金 ETF 华安', 'code': '518880'},
                 {'name': '红利 ETF', 'code': '510880'},
                 {'name': '纳指 ETF', 'code': '513100'},
-                {'name': '创业板 ETF', 'code': '159915'},
+                {'name': '创业板50 ETF', 'code': '159949'},
                 {'name': '国债 ETF 国泰', 'code': '511010'}
             ],
             'defaultParams': {'windowDays': 25, 'annualDays': 250}

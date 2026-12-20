@@ -5,7 +5,7 @@ const PAGE_CONFIGS = {
         storagePrefix: 'etf_simple_trend_',
         etfData: [
             { name: '沪深300ETF', code: '510300' },
-            { name: '创业板ETF', code: '159915' },
+            { name: '创业板50ETF', code: '159949' },
             { name: '国泰纳指ETF', code: '513100' },
             { name: '华安黄金ETF', code: '518880' }
         ],
@@ -23,7 +23,7 @@ const PAGE_CONFIGS = {
             { name: '黄金ETF华安', code: '518880' },
             { name: '红利ETF', code: '510880' },
             { name: '纳指ETF', code: '513100' },
-            { name: '创业板ETF', code: '159915' },
+            { name: '创业板50ETF', code: '159949' },
             { name: '国债ETF国泰', code: '511010' }
         ],
         fixedColors: ['#f87171','#38bdf8','#4ade80','#fbbf24','#c084fc'],
@@ -44,7 +44,7 @@ const PAGE_CONFIGS = {
             { name: '纳指ETF国泰', code: '513100' },
             { name: '恒生互联网ETF华夏', code: '513330' },
             { name: '科创50ETF华夏', code: '588000' },
-            { name: '创业板ETF易方达', code: '159915' },
+            { name: '创业板50ETF华安', code: '159949' },
             { name: '沪深300ETF华泰柏瑞', code: '510300' }
         ],
         fixedColors: ['#f87171','#38bdf8','#4ade80','#fbbf24','#c084fc','#fb923c','#2dd4bf','#e879f9','#60a5fa'],
